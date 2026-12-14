@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание 8А</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px 15px;
+ background:#101116;color:#fff;
+ font-family:Arial,sans-serif;
+}
+main{max-width:750px;margin:auto}
+h1{text-align:center;font-size:30px}
+.sub{text-align:center;color:#aaa}
+nav{
+ display:flex;gap:8px;overflow-x:auto;
+ margin:25px 0;padding-bottom:10px
+}
+button{
+ background:#252630;color:white;border:0;
+ padding:13px 19px;border-radius:12px;
+ font-size:16px;font-weight:bold
+}
+button.active{background:#5578ff}
+.lesson{
+ background:#202127;border-radius:17px;
+ padding:17px;margin:12px 0;
+ border-left:5px solid #858591
+}
+.lesson.class{border-left-color:#ffbd19}
+.time{color:#aaa;font-size:14px}
+.subject{font-size:19px;font-weight:bold;margin-top:9px}
+.room{color:#aaa;font-size:14px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Расписание уроков</h1>
+<p class="sub">8А класс</p>
+<nav id="days"></nav>
+<h2 id="day"></h2>
+<div id="schedule"></div>
+</main>
+<script>
+const data=[
+["Понедельник",[
+["Разговоры о важном","08:00–08:40",""],
+["Информатика","08:50–09:30",""],
+["Основы безопасности и защиты Родины","09:40–10:20","150"],
+["История","10:40–11:20","439"],
+["Русский язык","11:40–12:20","402"],
+["Алгебра","12:30–13:10","102"],
+["Иностранный (английский) язык","13:20–14:00","305"]
+]],
+["Вторник",[
+["Иностранный (английский) язык","08:00–08:40","305"],
+["Физическая культура","08:50–09:30","спортзал"],
+["География","09:40–10:20","307"],
+["Физика","10:40–11:20","213"],
+["Русский язык","11:40–12:20","402"],
+["Геометрия","12:30–13:10","102"],
+["Практикум по математике","13:20–14:00","102"],
+["8А","14:10–14:50","439","class"]
+]],
+["Среда",[
+["География","08:00–08:40","307"],
+["Литература","08:50–09:30","402"],
+["Биология","09:40–10:20","345"],
+["Труд (технология)","10:40–11:20","336"],
+["История","11:40–12:20","439"],
+["Алгебра","12:30–13:10","102"],
+["Вероятность и статистика","13:20–14:00","102"]
+]],
+["Четверг",[
+["8А","08:00–08:40","439","class"],
+["Музыка","08:50–09:30","260"],
+["Практикум по решению задач по информатике","09:40–10:20","412"],
+["Биология","10:40–11:20","345"],
+["Химия","11:40–12:20","315"],
+["Алгебра","12:30–13:10","102"],
+["История","13:20–14:00","439"],
+["8А","14:10–14:50","спортзал","class"]
+]],
+["Пятница",[
+["Химия","08:00–08:40","315"],
+["Русский язык","08:50–09:30","402"],
+["Литература","09:40–10:20","402"],
+["Иностранный (английский) язык","10:40–11:20","305"],
+["Физическая культура","11:40–12:20","спортзал"],
+["Физика","12:30–13:10","213"],
+["Геометрия","13:20–14:00","102"],
+["8А","14:10–14:50","303","class"]
+]]
+];
+
+const days=document.getElementById("days");
+const schedule=document.getElementById("schedule");
+
+function show(index){
+ document.querySelectorAll("button").forEach((b,i)=>{
+  b.classList.toggle("active",i===index);
+ });
+ document.getElementById("day").textContent=data[index][0];
+ schedule.innerHTML="";
+ data[index][1].forEach((lesson,i)=>{
+  const card=document.createElement("div");
+  card.className="lesson "+(lesson[3]||"");
+  card.innerHTML=`
+   <div class="time">${i+1} урок · ${lesson[1]}</div>
+   <div class="subject"></div>
+   <div class="room"></div>`;
+  card.querySelector(".subject").textContent=lesson[0];
+  card.querySelector(".room").textContent=
+   lesson[2] ? "Каб. "+lesson[2] : "Кабинет не указан";
+  schedule.appendChild(card);
+ });
+}
+
+data.forEach((item,i)=>{
+ const b=document.createElement("button");
+ b.textContent=["Пн","Вт","Ср","Чт","Пт"][i];
+ b.onclick=()=>show(i);
+ days.appendChild(b);
+});
+show(0);
+</script>
+</body>
+</html>
